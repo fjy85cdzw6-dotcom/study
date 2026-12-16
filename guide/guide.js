@@ -1,5 +1,5 @@
 'use strict';
-/* 공부일지 안내: 메뉴, 나타나기, 체험 조각들. 조각마다 따로 돌아서 하나가 멈춰도 나머지는 동작한다. */
+/* Study K 안내: 메뉴, 나타나기, 체험 조각들. 조각마다 따로 돌아서 하나가 멈춰도 나머지는 동작한다. */
 {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -194,7 +194,7 @@
     });
   });
 
-  /* ── QR 코드: 이 안내가 놓인 곳의 공부일지 주소 ── */
+  /* ── QR 코드: 이 안내가 놓인 곳의 Study K 주소 ── */
   run('qr', () => {
     const svgs = $$('svg[data-qr]');
     const url = new URL('../', location.href).href;
@@ -590,7 +590,7 @@
     if (!go) return;
     const file = $('#mv-file'), wrap = $('#move'), a = $('#mv-a'), b = $('#mv-b'), msg = $('#mv-msg');
     const t = new Date();
-    file.lastChild.nodeValue = `공부일지-백업-${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}.json`;
+    file.lastChild.nodeValue = `Study K-백업-${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}.json`;
     let done = false;
     go.addEventListener('click', () => {
       if (done) {

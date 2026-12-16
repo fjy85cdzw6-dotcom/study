@@ -1,7 +1,7 @@
 'use strict';
 /* 페이지 이동, 다시 그리기, 1초 시계, 머리글·꼬리말, 이벤트 연결 */
 const App = (() => {
-  const NAME = document.title || '공부일지'; // 이름은 index.html의 <title>을 따른다
+  const NAME = document.title || 'Study K'; // 이름은 index.html의 <title>을 따른다
   const HOME = 'home';
   const pages = Object.create(null);
   let cur = null;

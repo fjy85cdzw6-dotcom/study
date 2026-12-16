@@ -1,6 +1,6 @@
 {
-  "name": "공부일지",
-  "short_name": "공부일지",
+  "name": "Study K",
+  "short_name": "Study K",
   "description": "공부 타이머, 주간 계획, 공부 기록, 복습 카드",
   "lang": "ko",
   "start_url": "./#/home",

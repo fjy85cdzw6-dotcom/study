@@ -1,4 +1,4 @@
-# 공부일지
+# Study K
 
 혼자 쓰는 공부 홈페이지입니다. 브라우저에서 열어 쓰고, 기록은 그 브라우저 안에만 저장됩니다.
 설치할 것도, 가입할 것도 없습니다.
@@ -59,9 +59,9 @@
 
 ## 이름 바꾸기
 
-`index.html`에 있는 `공부일지` 네 곳(`<title>`, `apple-mobile-web-app-title`, 머리글 이름, 꼬리말 이름)과
+`index.html`에 있는 `Study K` 네 곳(`<title>`, `apple-mobile-web-app-title`, 머리글 이름, 꼬리말 이름)과
 `manifest.webmanifest`의 `name`, `short_name`을 원하는 이름으로 바꾸면 됩니다.
-`guide` 폴더의 안내 페이지에도 이름이 여러 번 나오니, 함께 바꾸려면 그 파일들에서 `공부일지`를 찾아 바꾸세요.
+`guide` 폴더의 안내 페이지에도 이름이 여러 번 나오니, 함께 바꾸려면 그 파일들에서 `Study K`를 찾아 바꾸세요.
 
 ## 파일 구성
 

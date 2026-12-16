@@ -1,4 +1,4 @@
-/* 공부일지 */
+/* Study K */
 
 /* 글꼴: 페이퍼로지 (눈누 · jsDelivr) */
 @font-face { font-family: 'Paperlogy'; font-style: normal; font-weight: 300; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-3Light.woff2') format('woff2'); }
@@ -98,6 +98,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
 [hidden] { display: none !important; }
 .noscript { padding: 40px; text-align: center; }
+/* 사용 안내 페이지와 오갈 때 화면이 부드럽게 넘어가도록 */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* ── 홈페이지 틀: 머리글, 본문, 꼬리말 ── */

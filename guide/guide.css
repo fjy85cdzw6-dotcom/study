@@ -1,4 +1,4 @@
-/* 공부일지 안내 */
+/* Study K 안내 */
 
 @font-face { font-family: 'Paperlogy'; font-weight: 300; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-3Light.woff2') format('woff2'); }
 @font-face { font-family: 'Paperlogy'; font-weight: 400; font-display: swap; src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2'); }
@@ -187,7 +187,7 @@ kbd { display: inline-block; min-width: 24px; padding: 1px 6px; border: 1px soli
   }
 }
 
-/* 화면 속 작은 공부일지 (단위는 화면 폭에 맞춰 줄어든다) */
+/* 화면 속 작은 Study K (단위는 화면 폭에 맞춰 줄어든다) */
 .mi { position: absolute; inset: 0; font-size: 1.5cqw; line-height: 1.45; display: flex; flex-direction: column; }
 .mi-hd { display: flex; align-items: center; gap: 2.4cqw; height: 6.6cqw; padding: 0 3.6cqw; border-bottom: .12cqw solid #e4dfd4; flex: none; }
 .mi-hd b { font-size: 2cqw; font-weight: 800; letter-spacing: -.03em; }
