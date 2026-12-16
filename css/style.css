@@ -158,6 +158,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .foot-backup .warn { color: var(--ink); font-weight: 600; }
 .foot-nav { display: flex; gap: 6px 22px; flex-wrap: wrap; font-size: 14px; font-weight: 500; color: var(--ink-2); }
 .foot-nav a:hover { color: var(--ink); }
+.foot-nav .foot-guide { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+.foot-nav .foot-guide:hover { text-decoration-color: currentColor; }
 .link-btn { padding: 0; border: 0; background: none; font-size: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 .link-btn:hover { text-decoration-color: currentColor; }
 

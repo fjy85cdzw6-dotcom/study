@@ -18,6 +18,8 @@
 
 타이머가 도는 동안 다른 페이지로 가도 위쪽 메뉴 옆에 시간이 계속 보입니다. 맨 아래 꼬리말에는 마지막으로 백업한 날짜가 나옵니다.
 
+쓰는 방법은 꼬리말의 `사용 안내`를 누르면 나오는 안내 사이트(`주소/guide/`)에 체험판과 함께 자세히 있습니다.
+
 ### 쓰는 방법 몇 가지
 
 - 타이머가 도는 중에 다른 과목을 누르면 그때까지는 이전 과목으로 저장되고 이어서 잽니다.
@@ -34,7 +36,7 @@
    저장소가 공개여도 공부 기록은 올라가지 않습니다. 기록은 각자의 브라우저에만 있습니다.
 2. 만든 저장소 화면에서 `uploading an existing file`을 누르고, 아래 파일과 폴더를 끌어다 놓은 뒤 `Commit changes`를 누릅니다.
    - `index.html`, `manifest.webmanifest`, `sw.js`, `README.md`, `.nojekyll`
-   - `css`, `js`, `icons` 폴더
+   - `css`, `js`, `icons`, `guide` 폴더
    - `.claude` 폴더는 미리보기용이라 올리지 않아도 됩니다.
 3. 저장소의 `Settings` → `Pages` 에서 `Source`를 `Deploy from a branch`, 브랜치를 `main`, 폴더를 `/ (root)`로 고르고 `Save`를 누릅니다.
 4. 1~2분 뒤 `https://아이디.github.io/저장소이름/` 주소로 열립니다.
@@ -59,6 +61,7 @@
 
 `index.html`에 있는 `공부일지` 네 곳(`<title>`, `apple-mobile-web-app-title`, 머리글 이름, 꼬리말 이름)과
 `manifest.webmanifest`의 `name`, `short_name`을 원하는 이름으로 바꾸면 됩니다.
+`guide` 폴더의 안내 페이지에도 이름이 여러 번 나오니, 함께 바꾸려면 그 파일들에서 `공부일지`를 찾아 바꾸세요.
 
 ## 파일 구성
 
@@ -74,6 +77,7 @@ js/pages/              페이지별 코드 (홈, 타이머, 계획, 기록, 복�
 sw.js                  오프라인에서도 열리게 하는 파일
 manifest.webmanifest   홈 화면에 추가할 때 쓰는 정보
 icons/                 아이콘
+guide/                 사용 안내 사이트 (소개, 기능, 시작하기, 복습 원리, 기록과 백업, 디자인, 자주 묻는 질문)
 ```
 
 ## 글꼴
