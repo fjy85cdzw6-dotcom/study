@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>디자인 · 공부일지 안내</title>
+<meta name="description" content="공부일지의 글꼴 굵기, 색, 밝은·어두운 화면을 정한 방식. 페이퍼로지 여섯 굵기와 색약 시뮬레이션을 직접 볼 수 있습니다.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="guide.css">
+<script>
+  document.documentElement.classList.add('js');
+  try { var s = JSON.parse(localStorage.getItem('gongbu-ilji')); var t = s && s.settings && s.settings.theme; if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<script defer src="guide.js"></script>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="hd-in">
+    <a class="logo" href="index.html">공부일지 <span>안내</span></a>
+    <nav class="nav" id="nav" aria-label="안내 메뉴">
+      <a href="index.html">소개</a>
+      <a href="features.html">기능</a>
+      <a href="start.html">시작하기</a>
+      <a href="review.html">복습 원리</a>
+      <a href="data.html">기록과 백업</a>
+      <a href="design.html" aria-current="page">디자인</a>
+      <a href="faq.html">자주 묻는 질문</a>
+    </nav>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg>메뉴</button>
+    <a class="hd-cta" href="../">공부일지 열기</a>
+  </div>
+  <div class="bar" aria-hidden="true"></div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="f-p"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+  <filter id="f-d"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+  <filter id="f-t"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+</svg>
+
+<main>
+  <section class="ph">
+    <div class="in">
+      <p class="kicker fade-up" style="--i:0">디자인</p>
+      <h1 class="h-xl lines"><span><span style="--i:0">종이와 먹,</span></span><span><span style="--i:1">그리고 페이퍼로지</span></span></h1>
+      <p class="lead fade-up" style="--i:2">공책처럼 차분하게 보이도록 종이색 바탕에 먹색 글자를 쓰고, 색은 과목을 구분하는 데에만 씁니다. 글꼴은 페이퍼로지 하나를 여섯 가지 굵기로 나눠, 굵기만으로 무엇이 중요한지 드러냅니다.</p>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="in">
+      <div class="demo rv">
+        <div class="demo-cap"><b>굵기 바꿔 보기</b><span>저절로 바뀌다가, 누르면 멈춥니다</span></div>
+        <div class="wt-btns" id="wt" role="group" aria-label="글꼴 굵기">
+          <button type="button" data-w="300" data-use="Light 300 · 타이머 숫자, 요일, 설명 문장" style="font-weight:300">Light</button>
+          <button type="button" data-w="400" data-use="Regular 400 · 본문, 할 일, 카드 내용" style="font-weight:400">Regular</button>
+          <button type="button" data-w="500" data-use="Medium 500 · 버튼, 메뉴, 이름표" style="font-weight:500">Medium</button>
+          <button type="button" data-w="600" data-use="SemiBold 600 · 구역 제목, 오늘 공부 시간 같은 큰 숫자" style="font-weight:600">SemiBold</button>
+          <button type="button" data-w="700" data-use="Bold 700 · 페이지 제목, 시험 이름, 지금 보고 있는 메뉴" style="font-weight:700">Bold</button>
+          <button type="button" data-w="800" data-use="ExtraBold 800 · 공부일지 이름, 첫 화면의 D-day" style="font-weight:800">ExtraBold</button>
+        </div>
+        <p class="wt-out" id="wt-out">오늘 공부 3시간 16분</p>
+        <p class="wt-meta" id="wt-meta">Medium 500 · 버튼, 메뉴, 이름표</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="in">
+      <div class="sec-top">
+        <div>
+          <h2 class="h-lg rv">굵기마다 맡은 일</h2>
+          <p class="lead rv" style="--d:1">숫자는 가늘게 크게, 제목은 굵게, 누르는 것은 중간 굵기로. 같은 글꼴이라 섞어 써도 어수선하지 않습니다.</p>
+        </div>
+      </div>
+      <ul class="specs">
+        <li class="rv"><span>300</span><b style="font-weight:300">00:42:17</b><p>Light · 타이머 숫자와 날짜 숫자, 큰 날짜 옆의 요일, 페이지 설명 문장.</p></li>
+        <li class="rv"><span>400</span><b style="font-weight:400">수학 미적분 3단원 20문제</b><p>Regular · 본문과 할 일, 카드 내용처럼 오래 읽는 글.</p></li>
+        <li class="rv"><span>500</span><b style="font-weight:500">시작 · 일시정지 · 종료</b><p>Medium · 버튼, 위쪽 메뉴, 과목 이름표처럼 누르는 것.</p></li>
+        <li class="rv"><span>600</span><b style="font-weight:600">오늘 할 일</b><p>SemiBold · 구역 제목과 오늘 공부 시간처럼 한눈에 읽혀야 하는 숫자.</p></li>
+        <li class="rv"><span>700</span><b style="font-weight:700">기록</b><p>Bold · 페이지 제목, D-day 아래 시험 이름, 지금 보고 있는 메뉴.</p></li>
+        <li class="rv"><span>800</span><b style="font-weight:800">D-8</b><p>ExtraBold · 머리글의 '공부일지'와 첫 화면의 D-day(시험이 없으면 오늘 날짜). 가장 먼저 눈에 들어와야 하는 두 곳에만 씁니다.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <div class="sec-top">
+        <div>
+          <h2 class="h-lg rv">색은 과목을 가르는 데에만</h2>
+          <p class="lead rv" style="--d:1">바탕과 글자는 종이와 먹 두 가지입니다. 빨간색은 지금 기록 중인 점, 타임테이블의 지금 시각 선, 시험 날짜 표시에만 씁니다.</p>
+        </div>
+      </div>
+      <div class="pal rv" style="margin-bottom:14px">
+        <div class="sw"><i style="--c:#f6f3ec;box-shadow:inset 0 -1px 0 #e4dfd4"></i><div><b>종이</b><span>#f6f3ec · 바탕</span></div></div>
+        <div class="sw"><i style="--c:#1f1d1a"></i><div><b>먹</b><span>#1f1d1a · 글자, 구역 선</span></div></div>
+        <div class="sw"><i style="--c:#e4dfd4"></i><div><b>연한 선</b><span>#e4dfd4 · 목록 사이</span></div></div>
+        <div class="sw"><i style="--c:#cf3f2c"></i><div><b>빨강</b><span>#cf3f2c · 지금, 시험</span></div></div>
+      </div>
+      <div class="pal rv" style="--d:1">
+        <div class="sw"><i style="--c:var(--s0)"></i><div><b>파랑</b><span>첫째 과목 · #3d6fc2</span></div></div>
+        <div class="sw"><i style="--c:var(--s1)"></i><div><b>주황</b><span>둘째 과목 · #e0782f</span></div></div>
+        <div class="sw"><i style="--c:var(--s2)"></i><div><b>청록</b><span>셋째 과목 · #2a9d84</span></div></div>
+        <div class="sw"><i style="--c:var(--s3)"></i><div><b>노랑</b><span>넷째 과목 · #d9a21b</span></div></div>
+        <div class="sw"><i style="--c:var(--s4)"></i><div><b>분홍</b><span>다섯째 과목 · #d86a98</span></div></div>
+        <div class="sw"><i style="--c:var(--s5)"></i><div><b>초록</b><span>여섯째 과목 · #4c8a2e</span></div></div>
+        <div class="sw"><i style="--c:var(--s6)"></i><div><b>보라</b><span>일곱째 과목 · #7058c8</span></div></div>
+        <div class="sw"><i style="--c:var(--s7)"></i><div><b>빨강</b><span>여덟째 과목 · #d2483f</span></div></div>
+      </div>
+      <p class="small rv" style="margin-top:14px">어두운 화면에서는 같은 색을 어두운 바탕에 맞게 조금씩 밝힌 값을 따로 씁니다.</p>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="in feat">
+      <div class="feat-txt">
+        <h2 class="h-lg rv">색약이 있어도 구분되게</h2>
+        <p class="body rv" style="--d:1">과목 색 여덟 가지는 적색약, 녹색약, 청색약으로 보았을 때도 바로 옆 색끼리 충분히 달라 보이는지 색 차이를 계산해서 고른 순서입니다. 새 과목에는 아직 쓰지 않은 색이 이 순서대로 붙습니다.</p>
+        <p class="body rv" style="--d:2">그래도 색만으로 알아보게 하지 않습니다. 막대와 그래프에는 늘 과목 이름이 함께 붙습니다.</p>
+      </div>
+      <div class="demo rv from-r" style="--d:1">
+        <div class="demo-cap"><b>다르게 보이는 눈으로 보기</b>
+          <div class="seg" role="group" aria-label="색 보기 방식">
+            <button type="button" class="on" data-cvd="" aria-pressed="true">기본</button>
+            <button type="button" data-cvd="p" aria-pressed="false">적색약</button>
+            <button type="button" data-cvd="d" aria-pressed="false">녹색약</button>
+            <button type="button" data-cvd="t" aria-pressed="false">청색약</button>
+          </div>
+        </div>
+        <div class="cvd-stage" id="cvd-stage">
+          <div class="cvd-bars">
+            <div><span>수학</span><i style="--c:var(--s0);width:92%"></i><span>4:36</span></div>
+            <div><span>영어</span><i style="--c:var(--s1);width:74%"></i><span>3:42</span></div>
+            <div><span>국어</span><i style="--c:var(--s2);width:61%"></i><span>3:03</span></div>
+            <div><span>한국사</span><i style="--c:var(--s3);width:48%"></i><span>2:24</span></div>
+            <div><span>과학</span><i style="--c:var(--s4);width:37%"></i><span>1:51</span></div>
+            <div><span>사회</span><i style="--c:var(--s5);width:29%"></i><span>1:27</span></div>
+            <div><span>제2외국어</span><i style="--c:var(--s6);width:18%"></i><span>0:54</span></div>
+            <div><span>정보</span><i style="--c:var(--s7);width:10%"></i><span>0:30</span></div>
+          </div>
+        </div>
+        <p class="ex">색이 보이는 모습을 계산으로 흉내 낸 것이라 실제와 조금 다를 수 있습니다. 과목과 시간은 예시입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <div class="sec-top">
+        <div>
+          <h2 class="h-lg rv">밝은 화면과 어두운 화면</h2>
+          <p class="lead rv" style="--d:1">기기 설정을 따라가거나, 설정에서 한쪽으로 고정합니다. 어두운 화면은 같은 공책을 밤에 펼친 느낌으로, 먹과 종이를 뒤집고 과목 색은 조금 밝힙니다.</p>
+        </div>
+      </div>
+      <div class="themes">
+        <div class="th rv"><small>밝은 화면</small><b>D-8</b><p>기말고사 · 종이 #f6f3ec 위에 먹 #1f1d1a</p><div class="row"><i style="background:#3d6fc2"></i><i style="background:#e0782f"></i><i style="background:#2a9d84"></i><i style="background:#d9a21b"></i><i style="background:#d86a98"></i><i style="background:#4c8a2e"></i><i style="background:#7058c8"></i><i style="background:#d2483f"></i></div></div>
+        <div class="th dk rv" style="--d:1"><small>어두운 화면</small><b>D-8</b><p>기말고사 · 밤 #1b1a17 위에 종이빛 #ece7dd</p><div class="row"><i style="background:#5a8be0"></i><i style="background:#e5803a"></i><i style="background:#2fae93"></i><i style="background:#c28d1a"></i><i style="background:#d66d9c"></i><i style="background:#5fa33b"></i><i style="background:#9583e8"></i><i style="background:#e0605a"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band deep">
+    <div class="in">
+      <div class="sec-top"><h2 class="h-lg rv">덜어 낸 것들</h2></div>
+      <ul class="rules">
+        <li class="rv"><h3>그림 글자 대신 낱말</h3><p>메뉴와 버튼에는 이모지나 장식 아이콘 대신 '타이머', '기록'처럼 낱말을 씁니다. 화살표, 닫기, 더보기 같은 꼭 필요한 표시 몇 개만 가는 선으로 그렸습니다.</p></li>
+        <li class="rv"><h3>번쩍이는 효과 대신 선</h3><p>짙은 그림자와 무지개빛 배경 대신 1.5px 먹색 선으로 구역을 나눕니다. 눈에 띄는 것은 내 공부 기록 하나면 충분합니다.</p></li>
+        <li class="rv"><h3>숫자는 읽기 쉽게</h3><p>타이머와 합계 숫자는 자리마다 폭이 같은 숫자를 써서, 1초가 지나도 숫자가 옆으로 흔들리지 않습니다.</p></li>
+        <li class="rv"><h3>움직임은 줄일 수 있게</h3><p>기기에서 '동작 줄이기'를 켜 두면 화면이 넘어가거나 나타나는 움직임을 모두 끕니다.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <nav class="ft-next" aria-label="이전·다음 페이지">
+    <a class="prev" href="data.html"><small>이전</small><b><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>기록과 백업</b></a>
+    <a class="next" href="faq.html"><small>다음</small><b>자주 묻는 질문 <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></a>
+  </nav>
+  <div class="in">
+    <div>
+      <a class="logo" href="index.html">공부일지 <span>안내</span></a>
+      <p>공부일지를 쓰는 방법과 원리를 모은 안내 페이지입니다. 글꼴은 페이퍼로지(Paperlogy)를 썼습니다.</p>
+    </div>
+    <div class="ft-links">
+      <a href="../">공부일지 열기</a>
+      <a href="features.html">기능</a>
+      <a href="start.html">시작하기</a>
+      <a href="review.html">복습 원리</a>
+      <a href="data.html">기록과 백업</a>
+      <a href="design.html">디자인</a>
+      <a href="faq.html">자주 묻는 질문</a>
+      <a href="https://github.com/fjy85cdzw6-dotcom/study">코드 보기</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

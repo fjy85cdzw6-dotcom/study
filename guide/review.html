@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>복습 원리 · 공부일지 안내</title>
+<meta name="description" content="공부일지 복습 카드가 다음에 나올 날을 정하는 방법. 간격 반복의 원리와 단계별 간격, 좋은 카드 만드는 법을 설명합니다.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="guide.css">
+<script>
+  document.documentElement.classList.add('js');
+  try { var s = JSON.parse(localStorage.getItem('gongbu-ilji')); var t = s && s.settings && s.settings.theme; if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<script defer src="guide.js"></script>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="hd-in">
+    <a class="logo" href="index.html">공부일지 <span>안내</span></a>
+    <nav class="nav" id="nav" aria-label="안내 메뉴">
+      <a href="index.html">소개</a>
+      <a href="features.html">기능</a>
+      <a href="start.html">시작하기</a>
+      <a href="review.html" aria-current="page">복습 원리</a>
+      <a href="data.html">기록과 백업</a>
+      <a href="design.html">디자인</a>
+      <a href="faq.html">자주 묻는 질문</a>
+    </nav>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg>메뉴</button>
+    <a class="hd-cta" href="../">공부일지 열기</a>
+  </div>
+  <div class="bar" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="ph">
+    <div class="in">
+      <p class="kicker fade-up" style="--i:0">복습 원리</p>
+      <h1 class="h-xl lines"><span><span style="--i:0">잊어버릴 때쯤</span></span><span><span style="--i:1">다시 보는 이유</span></span></h1>
+      <p class="lead fade-up" style="--i:2">배운 것은 시간이 지나면 흐려집니다. 그런데 흐려질 무렵 한 번 더 떠올리면 그다음에는 더 천천히 잊습니다. 공부일지의 복습 카드는 이 성질을 이용해, 아는 카드는 점점 늦게, 모르는 카드는 바로 다시 보여 줍니다.</p>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="in feat">
+      <div class="feat-txt">
+        <h2 class="h-lg rv">몰아서 한 번보다 나눠서 여러 번</h2>
+        <p class="body rv" style="--d:1">같은 시간을 공부해도 하루에 몰아서 볼 때보다 며칠에 걸쳐 나눠 볼 때 더 오래 남습니다. 심리학에서 '간격 효과'라고 부르는, 100년 넘게 거듭 확인된 성질입니다.</p>
+        <p class="body rv" style="--d:2">어려운 점은 언제 다시 봐야 하는지 매번 기억하기 어렵다는 것입니다. 공부일지는 카드마다 다음 날짜를 정해 두고, 그날이 되면 '오늘 볼 카드'에 넣어 줍니다.</p>
+      </div>
+      <div class="demo rv from-r" style="--d:1">
+        <div class="demo-cap"><b>기억이 흐려지는 모습</b><span>개념을 보여 주는 그림입니다</span></div>
+        <svg id="curve" viewBox="0 0 600 260" role="img" aria-label="복습하지 않으면 기억이 빠르게 줄고, 1일, 3일, 7일, 14일에 다시 보면 매번 덜 줄어드는 모습을 그린 그림" style="width:100%;height:auto;display:block" data-in></svg>
+        <div class="legend"><span><i class="sq" style="--c:var(--ink-4)"></i>한 번 보고 끝낸 경우</span><span><i class="sq" style="--c:var(--s0)"></i>간격을 두고 다시 본 경우</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in feat flip">
+      <div class="feat-txt">
+        <h2 class="h-lg rv">카드 한 장으로 해 보기</h2>
+        <p class="body rv" style="--d:1">카드는 0단계부터 7단계까지 여덟 칸 중 한 곳에 있습니다. 칸이 높을수록 다음에 나오기까지 오래 걸립니다. 버튼을 눌러 카드가 어디로 가는지, 다음에 언제 나오는지 확인해 보세요.</p>
+        <ul class="ticks rv" style="--d:2">
+          <li><b>앎</b> 한 칸 위로. 0단계 카드는 1단계를 건너뛰고 2단계로 갑니다.</li>
+          <li><b>헷갈림</b> 한 칸 아래로. 가장 낮아도 1단계라서 내일은 다시 봅니다.</li>
+          <li><b>모름</b> 0단계로 돌아가고, 이번 복습의 맨 뒤에 다시 나옵니다.</li>
+        </ul>
+      </div>
+      <div class="demo rv from-l" id="sim" style="--d:1">
+        <div class="demo-cap"><b>여덟 개의 칸</b><button type="button" class="btn line sm" id="sim-reset">처음부터</button></div>
+        <div class="boxes" id="sim-boxes"></div>
+        <div class="sim-ctl">
+          <button type="button" class="grade" data-g="0">모름<small>0단계로</small></button>
+          <button type="button" class="grade" data-g="1">헷갈림<small>한 칸 아래</small></button>
+          <button type="button" class="grade ink" data-g="2">앎<small>한 칸 위</small></button>
+        </div>
+        <div class="sim-out" aria-live="polite">다음 복습 <b id="sim-next">오늘 다시</b><span id="sim-date"></span></div>
+        <ol class="sim-log" id="sim-log"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band deep">
+    <div class="in">
+      <div class="sec-top">
+        <div>
+          <h2 class="h-lg rv">계속 맞히면 1년에 <span id="year-n">8</span>번</h2>
+          <p class="lead rv" style="--d:1">한 번도 틀리지 않는 카드는 첫날, 3일, 10일, 24일째처럼 점점 드물게 나옵니다. 반년이 지나면 넉 달에 한 번만 보면 됩니다. 틀리면 그 자리에서 간격이 다시 짧아집니다.</p>
+        </div>
+      </div>
+      <div class="year" id="year" data-in></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <div class="sec-top"><h2 class="h-lg rv">단계별 간격 한눈에</h2></div>
+      <div class="tbl-wrap rv">
+        <table class="tbl">
+          <thead><tr><th>단계</th><th>다음에 나오는 날</th><th>이 단계에 오는 경우</th></tr></thead>
+          <tbody>
+            <tr><td>0단계</td><td>오늘</td><td>새로 만든 카드, '모름'을 고른 카드, '처음부터 다시 외우기'를 누른 카드</td></tr>
+            <tr><td>1단계</td><td>1일 뒤</td><td>0·1·2단계에서 '헷갈림'</td></tr>
+            <tr><td>2단계</td><td>3일 뒤</td><td>0·1단계에서 '앎', 3단계에서 '헷갈림'</td></tr>
+            <tr><td>3단계</td><td>7일 뒤</td><td>2단계에서 '앎', 4단계에서 '헷갈림'</td></tr>
+            <tr><td>4단계</td><td>14일 뒤</td><td>3단계에서 '앎', 5단계에서 '헷갈림'</td></tr>
+            <tr><td>5단계</td><td>30일 뒤</td><td>4단계에서 '앎', 6단계에서 '헷갈림'</td></tr>
+            <tr><td>6단계</td><td>60일 뒤</td><td>5단계에서 '앎', 7단계에서 '헷갈림'</td></tr>
+            <tr><td>7단계</td><td>120일 뒤</td><td>6·7단계에서 '앎'</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small rv" style="margin-top:14px">'오늘'은 설정의 하루가 바뀌는 시각을 기준으로 셉니다. 정해진 날을 놓친 카드는 다음에 열었을 때 '오늘 볼 카드'에 그대로 남아 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="in">
+      <div class="sec-top">
+        <div>
+          <h2 class="h-lg rv">잘 남는 카드 만들기</h2>
+          <p class="lead rv" style="--d:1">카드가 쉽게 답할 수 있을 만큼 작아야 '앎'과 '모름'을 정직하게 고를 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="rules">
+        <div class="pair rv" style="padding:22px 0;border-bottom:1px solid var(--line)">
+          <div class="bad"><h4>한 장에 여러 개</h4><p>임진왜란 · 1592년, 이순신, 한산도 대첩, 명량 해전</p></div>
+          <div><h4>한 장에 하나</h4><p>임진왜란이 일어난 해는? · 1592년</p><p>한산도 대첩을 이끈 장수는? · 이순신</p></div>
+        </div>
+        <div class="pair rv" style="padding:22px 0;border-bottom:1px solid var(--line)">
+          <div class="bad"><h4>낱말만 적기</h4><p>광합성</p></div>
+          <div><h4>묻는 말로 적기</h4><p>광합성에서 빛 에너지로 만드는 양분은? · 포도당</p></div>
+        </div>
+        <div class="pair rv" style="padding:22px 0;border-bottom:1px solid var(--line)">
+          <div class="bad"><h4>교과서 문단을 통째로</h4><p>뒷면을 읽는 데만 1분이 걸리면 복습이 밀립니다.</p></div>
+          <div><h4>내 말로 한 줄</h4><p>뒷면은 소리 내어 3초 안에 말할 수 있을 만큼.</p></div>
+        </div>
+        <div class="pair rv" style="padding:22px 0;border-bottom:1px solid var(--line)">
+          <div class="bad"><h4>틀린 문제를 노트에만</h4><p>오답노트는 다시 펼쳐야 보입니다.</p></div>
+          <div><h4>틀린 문제는 바로 카드로</h4><p>앞면에 문제, 뒷면에 풀이의 핵심을 적으면 알아서 다시 나옵니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in feat">
+      <div class="feat-txt">
+        <h2 class="h-lg rv">여러 장을 한꺼번에</h2>
+        <p class="body rv" style="--d:1">복습 페이지의 '여러 장 한꺼번에'에 한 줄에 한 장씩, 앞면과 뒷면 사이에 세로 막대(|)를 넣어 붙여 넣습니다. 엑셀이나 구글 시트에서 두 열을 골라 복사해 붙여 넣어도 됩니다.</p>
+        <p class="body rv" style="--d:2">구분 기호가 없는 줄은 건너뛰고, 몇 장이 들어갈지 미리 알려 줍니다. 과목을 골라 두면 모두 그 과목 카드가 됩니다.</p>
+      </div>
+      <div class="rv from-r" style="--d:1">
+        <div class="code">
+          <button type="button" class="copy">복사</button>
+<pre>apple | 사과
+abandon | 버리다, 포기하다
+광합성 | 빛 에너지로 포도당을 만드는 과정
+갑오개혁이 일어난 해는? | 1894년
+미분계수의 정의는? | f'(a) = lim(h→0) {f(a+h) − f(a)} / h</pre>
+        </div>
+        <p class="small" style="margin-top:10px">위 다섯 줄을 복사해 그대로 붙여 넣으면 카드 다섯 장이 됩니다.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <nav class="ft-next" aria-label="이전·다음 페이지">
+    <a class="prev" href="start.html"><small>이전</small><b><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>시작하기</b></a>
+    <a class="next" href="data.html"><small>다음</small><b>기록과 백업 <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></a>
+  </nav>
+  <div class="in">
+    <div>
+      <a class="logo" href="index.html">공부일지 <span>안내</span></a>
+      <p>공부일지를 쓰는 방법과 원리를 모은 안내 페이지입니다. 글꼴은 페이퍼로지(Paperlogy)를 썼습니다.</p>
+    </div>
+    <div class="ft-links">
+      <a href="../">공부일지 열기</a>
+      <a href="features.html">기능</a>
+      <a href="start.html">시작하기</a>
+      <a href="review.html">복습 원리</a>
+      <a href="data.html">기록과 백업</a>
+      <a href="design.html">디자인</a>
+      <a href="faq.html">자주 묻는 질문</a>
+      <a href="https://github.com/fjy85cdzw6-dotcom/study">코드 보기</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

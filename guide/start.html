@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시작하기 · 공부일지 안내</title>
+<meta name="description" content="공부일지를 처음 쓸 때 해야 할 일곱 가지를 차례로 설명합니다. 과목 추가, 타이머, 할 일, 시험 일정, 복습 카드, 백업까지.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="guide.css">
+<script>
+  document.documentElement.classList.add('js');
+  try { var s = JSON.parse(localStorage.getItem('gongbu-ilji')); var t = s && s.settings && s.settings.theme; if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<script defer src="guide.js"></script>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="hd-in">
+    <a class="logo" href="index.html">공부일지 <span>안내</span></a>
+    <nav class="nav" id="nav" aria-label="안내 메뉴">
+      <a href="index.html">소개</a>
+      <a href="features.html">기능</a>
+      <a href="start.html" aria-current="page">시작하기</a>
+      <a href="review.html">복습 원리</a>
+      <a href="data.html">기록과 백업</a>
+      <a href="design.html">디자인</a>
+      <a href="faq.html">자주 묻는 질문</a>
+    </nav>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg>메뉴</button>
+    <a class="hd-cta" href="../">공부일지 열기</a>
+  </div>
+  <div class="bar" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="ph">
+    <div class="in">
+      <p class="kicker fade-up" style="--i:0">시작하기</p>
+      <h1 class="h-xl lines"><span><span style="--i:0">처음 쓰는 날</span></span><span><span style="--i:1">해 둘 일곱 가지</span></span></h1>
+      <p class="lead fade-up" style="--i:2">순서대로 따라 하면 10분 안에 끝납니다. 꼭 필요한 것은 과목 추가 하나뿐이고, 나머지는 쓰면서 하나씩 채워도 됩니다.</p>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="in story">
+      <ol class="steps">
+        <li class="step" data-s="1">
+          <h3>주소를 열고 홈 화면에 추가합니다</h3>
+          <p>컴퓨터에서는 즐겨찾기에, 휴대폰에서는 홈 화면에 추가해 두면 앱처럼 한 번에 열립니다.</p>
+          <p class="tip">아이폰 사파리는 공유 버튼 → 홈 화면에 추가. 안드로이드 크롬은 메뉴 → 홈 화면에 추가 또는 앱 설치.</p>
+        </li>
+        <li class="step" data-s="2">
+          <h3>공부할 과목을 추가합니다</h3>
+          <p>처음 열면 홈 오른쪽 상자에 과목 이름 칸이 있습니다. 수학, 영어처럼 적고 추가를 누르세요. 색은 정해진 순서대로 붙고, 설정에서 바꿀 수 있습니다.</p>
+          <p class="tip">과목은 나중에 타이머 옆 '+ 과목'으로도 바로 늘릴 수 있습니다.</p>
+        </li>
+        <li class="step" data-s="3">
+          <h3>과목을 고르고 시작을 누릅니다</h3>
+          <p>공부하는 동안 그대로 두면 됩니다. 다른 과목으로 넘어가면 그 과목을 누르고, 쉴 때는 일시정지, 끝나면 종료를 누릅니다.</p>
+          <p>정해 둔 시간만큼 하고 싶다면 타이머 페이지에서 집중 타이머를 고릅니다.</p>
+        </li>
+        <li class="step" data-s="4">
+          <h3>오늘 할 일을 적습니다</h3>
+          <p>홈의 '오늘 할 일' 칸에 적고 Enter를 누릅니다. '영어 듣기 1회'처럼 과목 이름으로 시작하면 그 과목 색이 붙습니다.</p>
+          <p class="tip">매일 하는 일은 계획 페이지 아래 '반복 할 일'에 한 번만 적어 두세요.</p>
+        </li>
+        <li class="step" data-s="5">
+          <h3>시험 일정을 넣습니다</h3>
+          <p>설정의 시험 일정에 이름과 날짜를 넣으면 홈 첫 화면에 D-day가 크게 나오고, 계획 페이지의 그날에 빨간 표시가 붙습니다.</p>
+        </li>
+        <li class="step" data-s="6">
+          <h3>외울 것을 카드로 만듭니다</h3>
+          <p>복습 페이지에서 앞면과 뒷면을 적어 카드를 만듭니다. 단어장처럼 많다면 '여러 장 한꺼번에'에 한 줄씩 '앞면 | 뒷면'으로 붙여 넣으세요.</p>
+          <p>새 카드는 오늘 바로 복습에 들어갑니다.</p>
+        </li>
+        <li class="step" data-s="7">
+          <h3>가끔 백업 파일을 저장합니다</h3>
+          <p>기록은 이 브라우저에만 있습니다. 설정 맨 아래나 꼬리말의 '백업 파일 저장'을 누르면 기록 전체가 파일 하나로 내려받아집니다.</p>
+          <p class="tip">기록이 스무 개 넘게 쌓인 뒤 14일 넘게 백업하지 않으면 꼬리말의 안내 글씨가 진하게 바뀝니다.</p>
+        </li>
+      </ol>
+
+      <div class="sticky" aria-hidden="true">
+        <div class="ph-big">
+          <div class="screen">
+            <div class="scr" data-s="1">
+              <div class="s-hd">공부일지<span>메뉴</span></div>
+              <div class="s-t">12월 16일 <span style="font-weight:300;color:#6f6a60">수요일</span></div>
+              <div class="s-d">시험 일정을 넣으면 이 자리에 D-day가 크게 나옵니다.</div>
+              <div class="s-box"><b>홈 화면에 추가</b><div class="s-d" style="margin:6px 0 0">공유 버튼 → 홈 화면에 추가를 누르면 바탕화면에 공부일지 아이콘이 생깁니다.</div></div>
+              <div style="display:flex;gap:12px;align-items:center;margin-top:18px"><img src="../icons/icon-192.png" alt="" width="56" height="56" style="border-radius:14px"><div><b>공부일지</b><div class="s-d" style="margin:0">홈 화면 아이콘</div></div></div>
+            </div>
+            <div class="scr" data-s="2">
+              <div class="s-hd">공부일지<span>메뉴</span></div>
+              <div class="s-box"><b>오늘 공부</b><div class="s-d" style="margin:6px 0 10px">공부할 과목을 먼저 추가하세요. 공부 시간이 과목별로 기록됩니다.</div>
+                <div class="s-in"><i>수학</i><b>추가</b></div></div>
+              <div class="s-chips"><span><i class="sq" style="--c:#3d6fc2"></i>수학</span><span><i class="sq" style="--c:#e0782f"></i>영어</span><span><i class="sq" style="--c:#2a9d84"></i>국어</span><span style="border-style:dashed;color:#6f6a60">+ 과목</span></div>
+            </div>
+            <div class="scr" data-s="3">
+              <div class="s-hd">공부일지<span>메뉴</span></div>
+              <div class="s-box"><b>오늘 공부</b>
+                <div class="s-chips"><span class="on"><i class="sq" style="--c:#3d6fc2"></i>수학</span><span><i class="sq" style="--c:#e0782f"></i>영어</span><span><i class="sq" style="--c:#2a9d84"></i>국어</span></div>
+                <div class="s-clock" data-clock="1475">00:24:35</div>
+                <div class="s-d" style="margin:0;display:flex;align-items:center;gap:6px"><i class="rec live"></i>기록 중 · 수학</div>
+                <div class="s-btn"><span>일시정지</span><span>종료</span></div>
+              </div>
+            </div>
+            <div class="scr" data-s="4">
+              <div class="s-hd">공부일지<span>메뉴</span></div>
+              <b style="font-size:15px">오늘 할 일</b>
+              <div class="s-row"><i></i>영단어 50개 외우기<small>반복</small></div>
+              <div class="s-row"><i></i>수학 미적분 3단원 20문제<small><i class="sq" style="--c:#3d6fc2"></i></small></div>
+              <div class="s-row"><i></i>영어 듣기 1회<small><i class="sq" style="--c:#e0782f"></i></small></div>
+              <div class="s-row" style="color:#a29c90">할 일 추가 · 예) 수학 3단원 문제 풀기</div>
+            </div>
+            <div class="scr" data-s="5">
+              <div class="s-hd">공부일지<span>메뉴</span></div>
+              <div class="s-d" style="margin:0" data-today="long">2026년 12월 16일 수요일</div>
+              <div class="s-dd">D-8</div>
+              <div style="font-size:18px;font-weight:700;margin-top:8px">기말고사</div>
+              <div class="s-d" data-exam="8">12월 24일 목요일</div>
+              <div class="s-box" style="margin-top:14px"><b>시험 일정</b><div class="s-in" style="margin-top:8px"><i>기말고사</i><b>추가</b></div></div>
+            </div>
+            <div class="scr" data-s="6">
+              <div class="s-hd">공부일지<span>메뉴</span></div>
+              <b style="font-size:15px">여러 장 한꺼번에</b>
+              <div class="s-box" style="margin-top:8px;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.8">apple | 사과<br>abandon | 버리다<br>광합성 | 빛으로 포도당을 만드는 과정<br>갑오개혁 | 1894년</div>
+              <div class="s-btn"><span class="ink">한꺼번에 추가</span></div>
+              <div class="s-d" style="margin-top:10px">4장 · 오늘 복습에 들어갑니다</div>
+            </div>
+            <div class="scr" data-s="7">
+              <div class="s-hd">공부일지<span>메뉴</span></div>
+              <b style="font-size:15px">데이터</b>
+              <div class="s-d" style="margin-top:6px">모든 기록은 지금 이 브라우저 안에만 저장되고 어디로도 보내지 않습니다.</div>
+              <div class="s-btn"><span class="ink">백업 파일 저장</span><span>백업 불러오기</span></div>
+              <div class="s-file"><svg width="28" height="34" viewBox="0 0 28 34" fill="none" stroke="#1f1d1a" stroke-width="1.6"><path d="M3 2h15l7 7v23H3z"/><path d="M18 2v7h7"/></svg><div><b>공부일지-백업.json</b><div class="s-d" style="margin:0">과목, 기록, 할 일, 카드 전체</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="in">
+      <div class="sec-top">
+        <div>
+          <h2 class="h-lg rv">손에 익으면 빨라지는 키</h2>
+          <p class="lead rv" style="--d:1">키보드로 쓰면 마우스 없이도 대부분을 할 수 있습니다. 휴대폰에서는 화면의 버튼을 누르면 됩니다.</p>
+        </div>
+      </div>
+      <ul class="keys rv">
+        <li><span><kbd>Space</kbd></span><span>타이머 시작 · 일시정지</span><span>타이머 페이지와 크게 보기</span></li>
+        <li><span><kbd>Esc</kbd></span><span>메뉴, 창, 크게 보기 닫기</span><span>어느 페이지에서나</span></li>
+        <li><span><kbd>Space</kbd> <kbd>Enter</kbd></span><span>복습 카드 답 보기</span><span>복습 중</span></li>
+        <li><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span><span>모름 · 헷갈림 · 앎</span><span>답을 본 뒤</span></li>
+        <li><span><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span><span>카드 바로 추가</span><span>카드 만들기 칸에서</span></li>
+        <li><span><kbd>Enter</kbd></span><span>할 일 추가 · 고친 내용 저장</span><span>할 일 칸에서</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <div class="sec-top"><h2 class="h-lg rv">처음에 자주 헷갈리는 것</h2></div>
+      <div class="risks">
+        <div class="risk rv"><h3>10초 안에 멈춘 기록이 없어요</h3><p>실수로 누른 것까지 쌓이지 않도록 10초가 안 되는 구간은 저장하지 않습니다.</p></div>
+        <div class="risk rv" style="--d:1"><h3>새벽 공부가 다음 날로 넘어가요</h3><p>설정의 '하루가 바뀌는 시각'을 새벽 2~3시로 늦추면 그 전까지는 전날 공부로 셉니다.</p></div>
+        <div class="risk rv" style="--d:2"><h3>휴대폰에 기록이 안 보여요</h3><p>기록은 기기마다 따로 저장됩니다. 컴퓨터에서 백업 파일을 저장해 휴대폰에서 불러오세요.</p></div>
+        <div class="risk rv" style="--d:3"><h3>타이머를 켜 둔 채 닫았어요</h3><p>괜찮습니다. 다시 열면 그동안의 시간까지 이어서 보여 줍니다. 공부가 끝났다면 종료만 누르세요.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <nav class="ft-next" aria-label="이전·다음 페이지">
+    <a class="prev" href="features.html"><small>이전</small><b><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>기능</b></a>
+    <a class="next" href="review.html"><small>다음</small><b>복습 원리 <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></a>
+  </nav>
+  <div class="in">
+    <div>
+      <a class="logo" href="index.html">공부일지 <span>안내</span></a>
+      <p>공부일지를 쓰는 방법과 원리를 모은 안내 페이지입니다. 글꼴은 페이퍼로지(Paperlogy)를 썼습니다.</p>
+    </div>
+    <div class="ft-links">
+      <a href="../">공부일지 열기</a>
+      <a href="features.html">기능</a>
+      <a href="start.html">시작하기</a>
+      <a href="review.html">복습 원리</a>
+      <a href="data.html">기록과 백업</a>
+      <a href="design.html">디자인</a>
+      <a href="faq.html">자주 묻는 질문</a>
+      <a href="https://github.com/fjy85cdzw6-dotcom/study">코드 보기</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
