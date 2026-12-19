@@ -24,16 +24,27 @@
   // 첫 화면이 그려지기 전에 테마를 적용해 깜빡임을 막는다
   (function () {
     var t = 'system';
-    try { var s = JSON.parse(localStorage.getItem('gongbu-ilji')); if (s && s.settings && s.settings.theme) t = s.settings.theme; } catch (e) {}
+    try {
+      t = localStorage.getItem('gongbu-ilji:theme');
+      if (!t) { var s = JSON.parse(localStorage.getItem('gongbu-ilji')); t = s && s.settings && s.settings.theme; }
+    } catch (e) {}
+    t = t || 'system';
     if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
+<script defer src="https://www.gstatic.com/firebasejs/12.0.0/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/12.0.0/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore-compat.js"></script>
+<script defer src="js/firebase-config.js"></script>
 <script defer src="js/util.js"></script>
 <script defer src="js/store.js"></script>
 <script defer src="js/timer.js"></script>
 <script defer src="js/ui.js"></script>
 <script defer src="js/comp.js"></script>
+<script defer src="js/cloud.js"></script>
+<script defer src="js/sync.js"></script>
+<script defer src="js/gate.js"></script>
 <script defer src="js/app.js"></script>
 <script defer src="js/pages/home.js"></script>
 <script defer src="js/pages/timer.js"></script>
@@ -41,8 +52,10 @@
 <script defer src="js/pages/stats.js"></script>
 <script defer src="js/pages/review.js"></script>
 <script defer src="js/pages/settings.js"></script>
+<script defer src="js/pages/admin.js"></script>
 </head>
-<body>
+<body class="gated">
+<div class="gate" id="gate"><div class="gate-load"><div class="gate-logo">Study K</div></div></div>
 <button type="button" class="skip" data-act="skip-main">본문으로 건너뛰기</button>
 
 <header class="site-head" id="site-head">
@@ -57,6 +70,7 @@
       <a href="#/settings" data-route="settings">설정</a>
     </nav>
     <a class="head-timer" id="head-timer" href="#/timer" hidden></a>
+    <button type="button" class="acct-btn" id="acct-btn" data-act="acct-menu" aria-label="계정" hidden></button>
     <button type="button" class="menu-btn" id="menu-btn" data-act="site-menu" aria-expanded="false" aria-controls="gnb">
       <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg>메뉴
     </button>
@@ -69,7 +83,7 @@
   <div class="wrap foot-in">
     <div class="foot-main">
       <a class="logo logo-sm" href="#/home">Study K</a>
-      <p class="foot-note">기록은 이 브라우저 안에만 저장되고, 어디로도 보내지 않습니다.</p>
+      <p class="foot-note">기록은 내 계정에 저장되어, 로그인한 기기라면 어디서든 이어서 봅니다. <span class="sync-state" data-sync></span></p>
       <p class="foot-backup" id="foot-backup"></p>
     </div>
     <nav class="foot-nav" aria-label="바닥 메뉴">

@@ -1,0 +1,72 @@
+rules_version = '2';
+
+// Study K 데이터 보호 규칙
+// Firebase 콘솔 → Firestore Database → 규칙 탭에 이 내용을 그대로 붙여 넣고 '게시'를 누릅니다.
+//
+// users/{uid}             회원 정보: 본인과 관리자만 읽는다. 막힘 여부는 관리자만 바꾼다
+// userdata/{uid}/...      공부 기록: 본인만 읽고 쓴다 (관리자도 못 본다)
+// admins/{uid}            관리자 목록: 콘솔에서만 만든다
+// config/site             새 가입 받기: 로그인한 사람은 읽고, 관리자만 바꾼다
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    // 회원 정보가 있고 막히지 않은 사람 (문서를 한 번만 읽도록 get 하나로 확인한다)
+    function member() {
+      let u = get(/databases/$(database)/documents/users/$(request.auth.uid));
+      return u != null && u.data.get('blocked', false) != true;
+    }
+    function signupOpen() {
+      let site = get(/databases/$(database)/documents/config/site);
+      return site == null || site.data.get('signupOpen', true) != false;
+    }
+    function tokenEmail() { return request.auth.token.get('email', ''); }
+    function nameOk(d) { return d.get('name', '') is string && d.get('name', '').size() <= 20; }
+
+    match /users/{uid} {
+      allow get: if isSelf(uid) || isAdmin();
+      allow list: if isAdmin();
+
+      // 가입: 본인 칸만, 가입을 받을 때만, 막히지 않은 상태로
+      allow create: if isSelf(uid) && signupOpen()
+        && request.resource.data.keys().hasOnly(['email', 'name', 'provider', 'createdAt', 'lastSeen', 'blocked'])
+        && request.resource.data.blocked == false
+        && request.resource.data.email == tokenEmail()
+        && request.resource.data.provider is string
+        && nameOk(request.resource.data);
+
+      // 본인: 이름, 이메일, 마지막 접속, 공부 시간 요약만 / 관리자: 막힘 여부만
+      allow update: if (isSelf(uid) && resource.data.get('blocked', false) != true
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'email', 'lastSeen', 'summary'])
+          && (!('email' in request.resource.data.diff(resource.data).affectedKeys()) || request.resource.data.email == tokenEmail())
+          && nameOk(request.resource.data))
+        || (isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['blocked'])
+          && request.resource.data.blocked is bool);
+
+      // 계정 삭제: 본인만 (막힌 계정은 지우고 다시 가입하는 식으로 풀 수 없게 한다)
+      allow delete: if isSelf(uid) && resource.data.get('blocked', false) != true;
+    }
+
+    match /userdata/{uid} {
+      allow read, write: if isSelf(uid) && member();
+      match /chunks/{part} {
+        allow read, write: if isSelf(uid) && member();
+      }
+    }
+
+    match /admins/{uid} {
+      allow get: if isSelf(uid);
+      allow list, write: if false;
+    }
+
+    match /config/{doc} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -1,7 +1,9 @@
 'use strict';
-/* 데이터 저장소: 모든 기록을 이 브라우저의 localStorage에 JSON 하나로 저장한다 */
+/* 데이터 저장소: 로그인한 계정의 기록을 이 기기의 localStorage에 JSON 하나로 둔다.
+   계정 서버(Firebase)와 맞추는 일은 sync.js가 맡는다. */
 const Store = (() => {
-  const KEY = 'gongbu-ilji';
+  const BASE = 'gongbu-ilji';
+  let KEY = BASE;        // init(uid) 뒤에는 계정마다 따로: gongbu-ilji:u:<uid>
   const VERSION = 1;
   const MIN_SESSION = 10 * 1000;              // 10초보다 짧은 구간은 기록하지 않음
   const INTERVALS = [0, 1, 3, 7, 14, 30, 60, 120]; // 복습 카드 단계별 간격(일)
@@ -40,7 +42,8 @@ const Store = (() => {
       color: Number.isInteger(x.color) ? ((x.color % 8) + 8) % 8 : 0,
       hidden: !!x.hidden,
     }));
-    s.sessions = s.sessions.filter((x) => isObj(x) && Number.isFinite(x.start) && Number.isFinite(x.end) && x.end > x.start);
+    s.sessions = s.sessions.filter((x) => isObj(x) && Number.isFinite(x.start) && Number.isFinite(x.end) && x.end > x.start)
+      .map((x) => (x.id ? x : { ...x, id: U.uid() }));
     s.tasks = s.tasks.filter((x) => isObj(x) && x.id && U.isKey(x.date) && typeof x.title === 'string')
       .map((x) => ({ ...x, done: !!x.done, createdAt: Number.isFinite(x.createdAt) ? x.createdAt : 0 }));
     s.routines = s.routines.filter((x) => isObj(x) && x.id && typeof x.title === 'string')
@@ -73,25 +76,27 @@ const Store = (() => {
     return s;
   }
 
-  function load() {
+  function load(key = KEY) {
     let raw = null;
-    try { raw = localStorage.getItem(KEY); } catch (e) { return defaults(); }
+    try { raw = localStorage.getItem(key); } catch (e) { return defaults(); }
     if (raw == null) return defaults();
     try {
       return normalize(JSON.parse(raw));
     } catch (e) {
       // 망가진 데이터는 지우지 않고 따로 보관해 둔다
-      try { localStorage.setItem(KEY + ':broken:' + Date.now(), raw); } catch (_) { /* 무시 */ }
+      try { localStorage.setItem(key + ':broken:' + Date.now(), raw); } catch (_) { /* 무시 */ }
       return defaults();
     }
   }
 
-  let state = load();
+  let state = defaults();
+  let ready = false;
   let rev = 0;
   const subs = new Set();
   let onError = null;
 
   function persist() {
+    if (!ready) return false;
     try {
       localStorage.setItem(KEY, JSON.stringify(state));
       return true;
@@ -100,35 +105,49 @@ const Store = (() => {
       return false;
     }
   }
-  function changed() {
+  /* origin: 'local' 이 탭에서 고침 · 'tab' 다른 탭에서 고침 · 'remote' 계정 서버에서 받아옴 */
+  function changed(origin = 'local') {
     rev++;
-    subs.forEach((f) => f());
+    subs.forEach((f) => f(origin));
   }
+  /* 로그인한 계정의 기록으로 시작한다. data가 있으면 그것으로, 없으면 이 기기의 사본으로 */
+  function init(uid, data) {
+    KEY = `${BASE}:u:${uid}`;
+    state = data ? normalize(data) : load();
+    ready = true;
+    persist();
+    rev++;
+  }
+  /* 다른 칸(예전 로그인 전 기록, 이 기기의 사본)을 바꾸지 않고 읽기만 한다 */
+  function peek(key) {
+    try { const raw = localStorage.getItem(key); return raw == null ? null : normalize(JSON.parse(raw)); } catch (_) { return null; }
+  }
+  const isEmpty = (s) => !s || !(s.subjects.length || s.sessions.length || s.tasks.length || s.cards.length || s.routines.length || s.exams.length);
   function update(fn) {
     fn(state);
     persist();
-    changed();
+    changed('local');
   }
-  function replace(data) {
+  function replace(data, origin = 'local') {
     state = normalize(data);
     persist();
-    changed();
+    changed(origin);
   }
   function reset() {
     const theme = state.settings.theme;
     state = defaults();
     state.settings.theme = theme;
     persist();
-    changed();
+    changed('local');
   }
 
-  // 다른 탭에서 바꾼 내용을 바로 반영한다
+  // 다른 탭에서 바꾼 내용을 바로 반영한다 (계정 서버로는 그 탭이 보낸다)
   window.addEventListener('storage', (e) => {
-    if (e.key !== KEY) return;
+    if (!ready || e.key !== KEY) return;
     try {
       state = e.newValue == null ? defaults() : normalize(JSON.parse(e.newValue));
     } catch (_) { return; }
-    changed();
+    changed('tab');
   });
 
   /* 조회 */
@@ -270,8 +289,10 @@ const Store = (() => {
   }
 
   return {
-    KEY, MIN_SESSION, INTERVALS,
-    get, update, replace, reset, defaults,
+    BASE, MIN_SESSION, INTERVALS,
+    get, update, replace, reset, defaults, normalize, init, peek, isEmpty,
+    get ready() { return ready; },
+    get key() { return KEY; },
     subscribe: (f) => { subs.add(f); return () => subs.delete(f); },
     setOnError: (f) => { onError = f; },
     todayKey, subject, visibleSubjects, color, subjectName,

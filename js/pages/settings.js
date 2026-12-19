@@ -105,6 +105,34 @@
     </section>`;
   }
 
+  /* 계정: 이름, 로그인 방법, 로그아웃, 비밀번호 바꾸기, 계정 삭제 */
+  function accountSec() {
+    const u = Cloud.user();
+    if (!u) return '';
+    const name = (Cloud.profile && Cloud.profile.name) || u.displayName || '';
+    const google = Cloud.provider() === 'google.com';
+    return `<section class="sec">
+      <div class="sec-head"><h2 class="sec-title">계정</h2><span class="sec-meta sync-state" data-sync></span></div>
+      <div class="set-row acct-row">
+        <div class="set-label"><b>이름</b><span>관리자의 회원 목록에 보이는 이름입니다</span></div>
+        <div class="set-ctrl"><input class="input acct-name" value="${U.esc(name)}" maxlength="20" autocomplete="nickname" data-change="acct-name" aria-label="이름"></div>
+      </div>
+      <div class="set-row acct-row">
+        <div class="set-label"><b>${google ? 'Google 계정으로 로그인' : '이메일로 로그인'}</b><span>${U.esc(u.email || '')}</span></div>
+        <div class="set-ctrl">${google ? '' : '<button type="button" class="btn btn-sm" data-act="acct-reset">비밀번호 바꾸기</button>'}<button type="button" class="btn btn-sm" data-act="acct-logout">로그아웃</button></div>
+      </div>
+      ${Cloud.isAdmin() ? `<div class="set-row">
+        <div class="set-label"><b>관리자</b><span>회원 목록과 새 가입 받기를 관리합니다</span></div>
+        <div class="set-ctrl"><a class="btn btn-sm" href="#/admin">관리자 페이지</a></div>
+      </div>` : ''}
+      <div class="set-row">
+        <div class="set-label"><b>계정 번호</b><span class="uid">${U.esc(u.uid)}</span></div>
+        <div class="set-ctrl"><button type="button" class="btn btn-sm btn-text" data-act="acct-copy-uid">복사</button></div>
+      </div>
+      <div class="danger-zone"><button type="button" class="btn btn-text danger" data-act="acct-delete">계정 삭제</button></div>
+    </section>`;
+  }
+
   function dataSec(s) {
     const st = s.settings;
     let last = '없음';
@@ -115,7 +143,7 @@
     }
     return `<section class="sec">
       <div class="sec-head"><h2 class="sec-title">데이터</h2></div>
-      <p class="lead">모든 기록은 지금 이 브라우저 안에만 저장되고 어디로도 보내지 않습니다. 다른 기기로 옮기거나 브라우저 데이터를 지우기 전에는 백업 파일을 저장하세요.</p>
+      <p class="lead">모든 기록은 내 계정에 저장되고, 이 기기에도 사본을 두어 인터넷이 끊겨도 쓸 수 있습니다. 다른 회원은 내 기록을 볼 수 없습니다. 파일로 따로 보관하고 싶을 때는 백업 파일을 저장하세요.</p>
       <dl class="data-stats">
         <div><dt>과목</dt><dd>${s.subjects.length}</dd></div>
         <div><dt>공부 기록</dt><dd>${s.sessions.length}</dd></div>
@@ -134,8 +162,9 @@
 
   function render() {
     const s = Store.get();
-    return `${Comp.pageHead('설정', '과목, 시험 일정, 하루 목표, 화면과 백업을 관리합니다.')}
+    return `${Comp.pageHead('설정', '계정, 과목, 시험 일정, 하루 목표, 화면과 백업을 관리합니다.')}
       <div class="settings">
+        ${accountSec()}
         ${subjectsSec(s)}
         ${examsSec(s)}
         ${goalSec(s.settings)}
@@ -277,7 +306,7 @@
       }
       const ok = await UI.confirm({
         title: '백업 파일로 바꿀까요?',
-        body: `백업 파일: 과목 ${count(data.subjects)}개, 공부 기록 ${count(data.sessions)}개, 할 일 ${count(data.tasks)}개, 카드 ${count(data.cards)}장\n지금 이 브라우저에 있는 기록은 모두 백업 파일 내용으로 바뀝니다.`,
+        body: `백업 파일: 과목 ${count(data.subjects)}개, 공부 기록 ${count(data.sessions)}개, 할 일 ${count(data.tasks)}개, 카드 ${count(data.cards)}장\n지금 계정에 있는 기록은 모두 백업 파일 내용으로 바뀌고, 로그인한 다른 기기에도 그대로 반영됩니다.`,
         ok: '바꾸기',
         danger: true,
       });
@@ -289,7 +318,7 @@
     'data-reset': async () => {
       const ok = await UI.confirm({
         title: '모든 데이터를 지울까요?',
-        body: '과목, 공부 기록, 할 일, 카드, 시험 일정이 모두 지워지고 되돌릴 수 없습니다. 필요하면 먼저 백업 파일을 저장하세요.',
+        body: '계정에 저장된 과목, 공부 기록, 할 일, 카드, 시험 일정이 모두 지워지고, 로그인한 다른 기기에서도 사라집니다. 되돌릴 수 없으니 필요하면 먼저 백업 파일을 저장하세요.',
         ok: '모두 지우기',
         danger: true,
       });
@@ -297,6 +326,42 @@
       Timer.letSleep();
       Store.reset();
       UI.toast('모든 데이터를 지웠습니다.');
+    },
+
+    'acct-name': async (el) => {
+      const name = el.value.trim().slice(0, 20);
+      if (!name) { App.render(); return; }
+      try { await Cloud.rename(name); UI.toast('이름을 바꿨습니다.'); App.render(); } catch (e) { UI.toast(Cloud.message(e)); }
+    },
+    'acct-reset': async () => {
+      const u = Cloud.user();
+      try { await Cloud.resetPassword(u.email); UI.toast(`${u.email}로 비밀번호를 바꾸는 메일을 보냈습니다.`); } catch (e) { UI.toast(Cloud.message(e)); }
+    },
+    'acct-logout': () => App.logout(),
+    'acct-copy-uid': async () => {
+      try { await navigator.clipboard.writeText(Cloud.user().uid); UI.toast('계정 번호를 복사했습니다.'); } catch (_) { UI.toast('계정 번호를 직접 골라 복사하세요.'); }
+    },
+    'acct-delete': async () => {
+      const ok = await UI.confirm({
+        title: '계정을 지울까요?',
+        body: '이 계정과 계정에 저장된 모든 기록(과목, 공부 기록, 할 일, 카드)이 지워지고 되돌릴 수 없습니다. 필요하면 먼저 백업 파일을 저장하세요.',
+        ok: '계정 지우기', danger: true,
+      });
+      if (!ok) return;
+      try {
+        if (Cloud.provider() === 'google.com') await Cloud.reauth();
+        else {
+          const pw = await UI.prompt({ title: '비밀번호 확인', type: 'password', placeholder: '지금 쓰는 비밀번호', ok: '확인' });
+          if (!pw) return;
+          await Cloud.reauth(pw);
+        }
+        Timer.letSleep();
+        Sync.stop(true);
+        await Cloud.deleteAccount();
+        location.reload();
+      } catch (e) {
+        if (!Cloud.quiet(e)) UI.toast(Cloud.message(e));
+      }
     },
   });
 

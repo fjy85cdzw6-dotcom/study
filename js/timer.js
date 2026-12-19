@@ -31,7 +31,8 @@ const Timer = (() => {
     if (x.status !== 'running' || !x.segStart) return;
     const e = Math.max(x.segStart, end);
     if (e - x.segStart >= Store.MIN_SESSION && x.subjectId) {
-      s.sessions.push({ id: U.uid(), subjectId: x.subjectId, start: x.segStart, end: e });
+      // 같은 구간이면 어느 기기에서 저장해도 번호가 같도록 시작 시각으로 번호를 만든다 (합칠 때 두 번 세지 않게)
+      s.sessions.push({ id: 't' + x.segStart.toString(36), subjectId: x.subjectId, start: x.segStart, end: e });
     }
     x.acc += e - x.segStart;
     x.segStart = null;

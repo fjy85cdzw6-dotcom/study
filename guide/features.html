@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="guide.css">
 <script>
   document.documentElement.classList.add('js');
-  try { var s = JSON.parse(localStorage.getItem('gongbu-ilji')); var t = s && s.settings && s.settings.theme; if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  try { var t = localStorage.getItem('gongbu-ilji:theme'); if (!t) { var s = JSON.parse(localStorage.getItem('gongbu-ilji')); t = s && s.settings && s.settings.theme; } if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
 <script defer src="guide.js"></script>
 </head>
@@ -24,7 +24,7 @@
       <a href="features.html" aria-current="page">기능</a>
       <a href="start.html">시작하기</a>
       <a href="review.html">복습 원리</a>
-      <a href="data.html">기록과 백업</a>
+      <a href="data.html">기록과 계정</a>
       <a href="design.html">디자인</a>
       <a href="faq.html">자주 묻는 질문</a>
     </nav>
@@ -203,6 +203,7 @@
           <li><b>숨기기와 지우기</b> 숨긴 과목은 기록을 그대로 두고 목록에서만 빠집니다. 지운 과목의 기록은 '삭제된 과목'으로 남습니다.</li>
           <li><b>타이머</b> 끝나는 소리, 다른 탭을 볼 때의 브라우저 알림, 도는 동안 화면 켜 두기.</li>
           <li><b>화면</b> 기기 설정을 따르거나 밝게·어둡게로 고정합니다.</li>
+          <li><b>계정</b> 이름 바꾸기, 비밀번호 바꾸기, 로그아웃, 계정 삭제.</li>
           <li><b>데이터</b> 백업 파일 저장과 불러오기, 모든 데이터 지우기.</li>
         </ul>
       </div>
@@ -240,7 +241,7 @@
       <a href="features.html">기능</a>
       <a href="start.html">시작하기</a>
       <a href="review.html">복습 원리</a>
-      <a href="data.html">기록과 백업</a>
+      <a href="data.html">기록과 계정</a>
       <a href="design.html">디자인</a>
       <a href="faq.html">자주 묻는 질문</a>
       <a href="https://github.com/fjy85cdzw6-dotcom/study">코드 보기</a>

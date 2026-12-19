@@ -584,34 +584,23 @@
     if (n) n.textContent = pts.length;
   });
 
-  /* ── 기록과 백업: 백업 파일로 옮겨 보기 ── */
+  /* ── 기록과 계정: 한 기기에서 더하면 다른 기기에도 ── */
   run('move', () => {
     const go = $('#mv-go');
     if (!go) return;
     const file = $('#mv-file'), wrap = $('#move'), a = $('#mv-a'), b = $('#mv-b'), msg = $('#mv-msg');
-    const t = new Date();
-    file.lastChild.nodeValue = `Study K-백업-${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}.json`;
-    let done = false;
     go.addEventListener('click', () => {
-      if (done) {
-        done = false; b.textContent = '0'; msg.textContent = '휴대폰은 아직 비어 있습니다.'; go.textContent = '백업 파일로 옮겨 보기';
-        return;
-      }
       go.disabled = true;
+      a.textContent = String(+a.textContent + 1);
       file.style.setProperty('--to', (wrap.clientWidth - file.offsetWidth) + 'px');
       file.classList.remove('go');
       void file.offsetWidth;
       file.classList.add('go');
-      msg.textContent = '컴퓨터에서 백업 파일을 저장하고, 휴대폰에서 불러오는 중입니다.';
+      msg.textContent = '컴퓨터에서 더한 기록을 계정에 올리는 중입니다.';
       setTimeout(() => {
-        const to = +a.textContent, t0 = performance.now();
-        const step = (now) => {
-          const p = Math.min(1, (now - t0) / 900);
-          b.textContent = Math.round(to * (1 - (1 - p) ** 3));
-          if (p < 1) requestAnimationFrame(step);
-          else { msg.textContent = '휴대폰에도 같은 기록이 생겼습니다. 이제 두 기기의 기록은 다시 따로 쌓입니다.'; go.disabled = false; go.textContent = '처음 상태로'; done = true; }
-        };
-        requestAnimationFrame(step);
+        b.textContent = a.textContent;
+        msg.textContent = '휴대폰에도 같은 기록이 생겼습니다. 같은 계정이면 따로 옮길 필요가 없습니다.';
+        go.disabled = false;
       }, reduce ? 0 : 1300);
     });
   });

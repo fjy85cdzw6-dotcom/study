@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>시작하기 · Study K 안내</title>
-<meta name="description" content="Study K를 처음 쓸 때 해야 할 일곱 가지를 차례로 설명합니다. 과목 추가, 타이머, 할 일, 시험 일정, 복습 카드, 백업까지.">
+<meta name="description" content="Study K를 처음 쓸 때 해야 할 일곱 가지를 차례로 설명합니다. 가입부터 과목 추가, 타이머, 할 일, 시험 일정, 복습 카드, 다른 기기에서 로그인하기까지.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="guide.css">
 <script>
   document.documentElement.classList.add('js');
-  try { var s = JSON.parse(localStorage.getItem('gongbu-ilji')); var t = s && s.settings && s.settings.theme; if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  try { var t = localStorage.getItem('gongbu-ilji:theme'); if (!t) { var s = JSON.parse(localStorage.getItem('gongbu-ilji')); t = s && s.settings && s.settings.theme; } if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
 <script defer src="guide.js"></script>
 </head>
@@ -24,7 +24,7 @@
       <a href="features.html">기능</a>
       <a href="start.html" aria-current="page">시작하기</a>
       <a href="review.html">복습 원리</a>
-      <a href="data.html">기록과 백업</a>
+      <a href="data.html">기록과 계정</a>
       <a href="design.html">디자인</a>
       <a href="faq.html">자주 묻는 질문</a>
     </nav>
@@ -39,7 +39,7 @@
     <div class="in">
       <p class="kicker fade-up" style="--i:0">시작하기</p>
       <h1 class="h-xl lines"><span><span style="--i:0">처음 쓰는 날</span></span><span><span style="--i:1">해 둘 일곱 가지</span></span></h1>
-      <p class="lead fade-up" style="--i:2">순서대로 따라 하면 10분 안에 끝납니다. 꼭 필요한 것은 과목 추가 하나뿐이고, 나머지는 쓰면서 하나씩 채워도 됩니다.</p>
+      <p class="lead fade-up" style="--i:2">순서대로 따라 하면 10분 안에 끝납니다. 꼭 필요한 것은 가입과 과목 추가뿐이고, 나머지는 쓰면서 하나씩 채워도 됩니다.</p>
     </div>
   </section>
 
@@ -47,9 +47,9 @@
     <div class="in story">
       <ol class="steps">
         <li class="step" data-s="1">
-          <h3>주소를 열고 홈 화면에 추가합니다</h3>
-          <p>컴퓨터에서는 즐겨찾기에, 휴대폰에서는 홈 화면에 추가해 두면 앱처럼 한 번에 열립니다.</p>
-          <p class="tip">아이폰 사파리는 공유 버튼 → 홈 화면에 추가. 안드로이드 크롬은 메뉴 → 홈 화면에 추가 또는 앱 설치.</p>
+          <h3>가입하고 홈 화면에 추가합니다</h3>
+          <p>주소를 열면 로그인 화면이 나옵니다. 이메일과 비밀번호로 가입하거나 Google 계정으로 바로 들어가세요. 컴퓨터에서는 즐겨찾기에, 휴대폰에서는 홈 화면에 추가해 두면 앱처럼 한 번에 열립니다.</p>
+          <p class="tip">아이폰 사파리는 공유 버튼 → 홈 화면에 추가. 홈 화면에서 처음 열 때 한 번 더 로그인합니다. 안드로이드 크롬은 메뉴 → 홈 화면에 추가 또는 앱 설치.</p>
         </li>
         <li class="step" data-s="2">
           <h3>공부할 과목을 추가합니다</h3>
@@ -76,9 +76,9 @@
           <p>새 카드는 오늘 바로 복습에 들어갑니다.</p>
         </li>
         <li class="step" data-s="7">
-          <h3>가끔 백업 파일을 저장합니다</h3>
-          <p>기록은 이 브라우저에만 있습니다. 설정 맨 아래나 꼬리말의 '백업 파일 저장'을 누르면 기록 전체가 파일 하나로 내려받아집니다.</p>
-          <p class="tip">기록이 스무 개 넘게 쌓인 뒤 14일 넘게 백업하지 않으면 꼬리말의 안내 글씨가 진하게 바뀝니다.</p>
+          <h3>다른 기기에서도 로그인합니다</h3>
+          <p>휴대폰이나 다른 컴퓨터에서 같은 계정으로 로그인하면 지금까지의 기록이 그대로 보입니다. 기록을 파일로 따로 갖고 싶을 때는 설정의 '백업 파일 저장'을 누르세요.</p>
+          <p class="tip">공용 컴퓨터에서는 다 쓴 뒤 오른쪽 위 계정 단추에서 로그아웃하세요. 그 컴퓨터에 남은 기록 사본도 함께 지웁니다.</p>
         </li>
       </ol>
 
@@ -86,10 +86,15 @@
         <div class="ph-big">
           <div class="screen">
             <div class="scr" data-s="1">
-              <div class="s-hd">Study K<span>메뉴</span></div>
-              <div class="s-t">12월 16일 <span style="font-weight:300;color:#6f6a60">수요일</span></div>
-              <div class="s-d">시험 일정을 넣으면 이 자리에 D-day가 크게 나옵니다.</div>
-              <div class="s-box"><b>홈 화면에 추가</b><div class="s-d" style="margin:6px 0 0">공유 버튼 → 홈 화면에 추가를 누르면 바탕화면에 Study K 아이콘이 생깁니다.</div></div>
+              <div class="s-hd">Study K<span>로그인</span></div>
+              <div class="s-box"><b>회원가입</b>
+                <div class="s-btn"><span>Google로 가입하기</span></div>
+                <div class="s-d" style="margin:10px 0 8px;text-align:center;font-size:12px">또는 이메일로</div>
+                <div class="s-in"><i>이름</i></div>
+                <div class="s-in" style="margin-top:6px"><i>이메일</i></div>
+                <div class="s-in" style="margin-top:6px"><i>비밀번호 6자 이상</i></div>
+                <div class="s-btn"><span class="ink">가입하기</span></div>
+              </div>
               <div style="display:flex;gap:12px;align-items:center;margin-top:18px"><img src="../icons/icon-192.png" alt="" width="56" height="56" style="border-radius:14px"><div><b>Study K</b><div class="s-d" style="margin:0">홈 화면 아이콘</div></div></div>
             </div>
             <div class="scr" data-s="2">
@@ -132,10 +137,10 @@
             </div>
             <div class="scr" data-s="7">
               <div class="s-hd">Study K<span>메뉴</span></div>
-              <b style="font-size:15px">데이터</b>
-              <div class="s-d" style="margin-top:6px">모든 기록은 지금 이 브라우저 안에만 저장되고 어디로도 보내지 않습니다.</div>
-              <div class="s-btn"><span class="ink">백업 파일 저장</span><span>백업 불러오기</span></div>
-              <div class="s-file"><svg width="28" height="34" viewBox="0 0 28 34" fill="none" stroke="#1f1d1a" stroke-width="1.6"><path d="M3 2h15l7 7v23H3z"/><path d="M18 2v7h7"/></svg><div><b>Study K-백업.json</b><div class="s-d" style="margin:0">과목, 기록, 할 일, 카드 전체</div></div></div>
+              <b style="font-size:15px">계정</b>
+              <div class="s-d" style="margin-top:6px">기록은 내 계정에 저장되어, 로그인한 기기라면 어디서든 이어서 봅니다.</div>
+              <div class="s-file"><svg width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="#1f1d1a" stroke-width="1.6"><rect x="1" y="3" width="21" height="15" rx="2"/><path d="M6 23h11M11.5 18v5"/><rect x="25" y="9" width="8" height="15" rx="2"/></svg><div><b>컴퓨터와 휴대폰</b><div class="s-d" style="margin:0">같은 계정 · 계정에 저장됨</div></div></div>
+              <div class="s-btn"><span>로그아웃</span><span>백업 파일 저장</span></div>
             </div>
           </div>
         </div>
@@ -168,7 +173,7 @@
       <div class="risks">
         <div class="risk rv"><h3>10초 안에 멈춘 기록이 없어요</h3><p>실수로 누른 것까지 쌓이지 않도록 10초가 안 되는 구간은 저장하지 않습니다.</p></div>
         <div class="risk rv" style="--d:1"><h3>새벽 공부가 다음 날로 넘어가요</h3><p>설정의 '하루가 바뀌는 시각'을 새벽 2~3시로 늦추면 그 전까지는 전날 공부로 셉니다.</p></div>
-        <div class="risk rv" style="--d:2"><h3>휴대폰에 기록이 안 보여요</h3><p>기록은 기기마다 따로 저장됩니다. 컴퓨터에서 백업 파일을 저장해 휴대폰에서 불러오세요.</p></div>
+        <div class="risk rv" style="--d:2"><h3>휴대폰에 기록이 안 보여요</h3><p>컴퓨터와 같은 계정으로 로그인했는지 확인하세요. Google로 가입했다면 휴대폰에서도 Google로 로그인합니다.</p></div>
         <div class="risk rv" style="--d:3"><h3>타이머를 켜 둔 채 닫았어요</h3><p>괜찮습니다. 다시 열면 그동안의 시간까지 이어서 보여 줍니다. 공부가 끝났다면 종료만 누르세요.</p></div>
       </div>
     </div>
@@ -190,7 +195,7 @@
       <a href="features.html">기능</a>
       <a href="start.html">시작하기</a>
       <a href="review.html">복습 원리</a>
-      <a href="data.html">기록과 백업</a>
+      <a href="data.html">기록과 계정</a>
       <a href="design.html">디자인</a>
       <a href="faq.html">자주 묻는 질문</a>
       <a href="https://github.com/fjy85cdzw6-dotcom/study">코드 보기</a>

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="guide.css">
 <script>
   document.documentElement.classList.add('js');
-  try { var s = JSON.parse(localStorage.getItem('gongbu-ilji')); var t = s && s.settings && s.settings.theme; if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  try { var t = localStorage.getItem('gongbu-ilji:theme'); if (!t) { var s = JSON.parse(localStorage.getItem('gongbu-ilji')); t = s && s.settings && s.settings.theme; } if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
 <script defer src="guide.js"></script>
 </head>
@@ -24,7 +24,7 @@
       <a href="features.html">기능</a>
       <a href="start.html">시작하기</a>
       <a href="review.html" aria-current="page">복습 원리</a>
-      <a href="data.html">기록과 백업</a>
+      <a href="data.html">기록과 계정</a>
       <a href="design.html">디자인</a>
       <a href="faq.html">자주 묻는 질문</a>
     </nav>
@@ -171,7 +171,7 @@ abandon | 버리다, 포기하다
 <footer class="ft">
   <nav class="ft-next" aria-label="이전·다음 페이지">
     <a class="prev" href="start.html"><small>이전</small><b><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>시작하기</b></a>
-    <a class="next" href="data.html"><small>다음</small><b>기록과 백업 <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></a>
+    <a class="next" href="data.html"><small>다음</small><b>기록과 계정 <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></a>
   </nav>
   <div class="in">
     <div>
@@ -183,7 +183,7 @@ abandon | 버리다, 포기하다
       <a href="features.html">기능</a>
       <a href="start.html">시작하기</a>
       <a href="review.html">복습 원리</a>
-      <a href="data.html">기록과 백업</a>
+      <a href="data.html">기록과 계정</a>
       <a href="design.html">디자인</a>
       <a href="faq.html">자주 묻는 질문</a>
       <a href="https://github.com/fjy85cdzw6-dotcom/study">코드 보기</a>

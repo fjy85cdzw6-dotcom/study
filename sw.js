@@ -1,6 +1,8 @@
 /* 오프라인에서도 열리게 하는 서비스 워커
-   앱 파일은 늘 인터넷에서 확인하고(실패하면 저장해 둔 것 사용), 글꼴은 한 번 받은 것을 계속 쓴다. */
-const CACHE = 'gongbu-ilji-v2';
+   앱 파일은 늘 인터넷에서 확인하고(실패하면 저장해 둔 것 사용),
+   글꼴과 Firebase 라이브러리(주소에 판 번호가 들어 있어 바뀌지 않는다)는 한 번 받은 것을 계속 쓴다. */
+const CACHE = 'gongbu-ilji-v3';
+const LIBS = ['app', 'auth', 'firestore'].map((n) => `https://www.gstatic.com/firebasejs/12.0.0/firebase-${n}-compat.js`);
 const CORE = [
   './',
   './index.html',
@@ -10,6 +12,10 @@ const CORE = [
   './js/timer.js',
   './js/ui.js',
   './js/comp.js',
+  './js/firebase-config.js',
+  './js/cloud.js',
+  './js/sync.js',
+  './js/gate.js',
   './js/app.js',
   './js/pages/home.js',
   './js/pages/timer.js',
@@ -17,13 +23,16 @@ const CORE = [
   './js/pages/stats.js',
   './js/pages/review.js',
   './js/pages/settings.js',
+  './js/pages/admin.js',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE)
+    .then((c) => c.addAll(CORE).then(() => Promise.all(LIBS.map((u) => fetch(u, { mode: 'no-cors' }).then((res) => c.put(u, res)).catch(() => {})))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -39,12 +48,13 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const isFont = url.hostname === 'cdn.jsdelivr.net' && url.pathname.endsWith('.woff2');
-  if (url.origin !== self.location.origin && !isFont) return;
+  const isLib = url.hostname === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/');
+  if (url.origin !== self.location.origin && !isFont && !isLib) return;   // 로그인·기록 서버와 주고받는 것은 건드리지 않는다
 
-  if (isFont) {
+  if (isFont || isLib) {
     e.respondWith(
       caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+        if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
         return res;
       }))
     );

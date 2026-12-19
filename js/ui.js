@@ -119,7 +119,7 @@ const UI = (() => {
       const m = modal(`
         <form class="modal-form">
           <h2 class="modal-title">${U.esc(title)}</h2>
-          <input class="input" type="${type}" name="v" value="${U.esc(value)}" placeholder="${U.esc(placeholder)}" ${type === 'text' ? `maxlength="${max}"` : ''} required autocomplete="off">
+          <input class="input" type="${type}" name="v" value="${U.esc(value)}" placeholder="${U.esc(placeholder)}" ${type === 'text' ? `maxlength="${max}"` : ''} required autocomplete="${type === 'password' ? 'current-password' : 'off'}">
           <div class="modal-actions">
             <button type="button" class="btn" data-r="0">취소</button>
             <button class="btn btn-ink">${U.esc(ok)}</button>
@@ -131,7 +131,8 @@ const UI = (() => {
       const form = m.card.querySelector('form');
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const v = form.elements.v.value.trim();
+        const raw = form.elements.v.value;
+        const v = type === 'password' ? raw : raw.trim(); // 비밀번호는 앞뒤 빈칸도 그대로
         if (type === 'date' && !U.isKey(v)) return;
         if (v) finish(v);
       });
@@ -154,6 +155,7 @@ const UI = (() => {
     el.setAttribute('role', 'menu');
     el.innerHTML = items.map((it, i) => (it === '-'
       ? '<div class="menu-sep" role="separator"></div>'
+      : it.info ? `<div class="menu-info">${it.info}</div>`
       : `<button type="button" role="menuitem" class="menu-item${it.danger ? ' danger' : ''}${it.on ? ' on' : ''}" data-i="${i}">${it.html || U.esc(it.label)}</button>`)).join('');
     layer().appendChild(el);
     place(el, anchor);
