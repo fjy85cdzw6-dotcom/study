@@ -10,6 +10,7 @@ rules_version = '2';
 //
 // STARTUP 동아리 홈페이지(https://fjy85cdzw6-dotcom.github.io/startup/)의 신청서도 여기에 둔다
 // startup/settings        신청 받기: 누구나 읽고, 관리자만 바꾼다
+// startup/content         모집 안내와 신청서 질문: 누구나 읽고, 관리자만 바꾼다
 // startupApply/{id}       면접 신청서: 신청을 받는 동안 누구나 낼 수 있고, 관리자만 읽고 지운다
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -94,6 +95,15 @@ service cloud.firestore {
       allow create, update: if isAdmin()
         && request.resource.data.keys().hasOnly(['open'])
         && request.resource.data.open is bool;
+    }
+
+    // 관리자 페이지에서 고친 모집 안내와 질문. 글자 하나(JSON)로 담아 두어 칸이 늘어도 규칙은 그대로다
+    match /startup/content {
+      allow get: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['data'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() <= 20000;
     }
 
     match /startupApply/{id} {
