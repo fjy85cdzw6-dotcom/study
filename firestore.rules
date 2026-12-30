@@ -10,7 +10,7 @@ rules_version = '2';
 //
 // STARTUP 동아리 홈페이지(https://fjy85cdzw6-dotcom.github.io/startup/)의 신청서도 여기에 둔다
 // startup/settings        신청 받기: 누구나 읽고, 관리자만 바꾼다
-// startupApply/{id}       신청서: 신청을 받는 동안 누구나 낼 수 있고, 관리자만 읽고 지운다
+// startupApply/{id}       면접 신청서: 신청을 받는 동안 누구나 낼 수 있고, 관리자만 읽고 지운다
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -73,12 +73,21 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // ── STARTUP 동아리 신청서 ──
+    // ── STARTUP 동아리 면접 신청서 ──
     function applyOpen() {
       let s = get(/databases/$(database)/documents/startup/settings);
       return s != null && s.data.get('open', false) == true;
     }
-    function filled(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+    // asks는 질문, answers는 같은 순서의 답. 질문은 홈페이지에서 바꿀 수 있어서 개수와 전체 길이만 본다
+    function applyOk(d) {
+      return d.keys().hasOnly(['no', 'name', 'asks', 'answers'])
+        && d.no is string && d.no.matches('[1-3][0-9]{4}')
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 20
+        && d.asks is list && d.asks.size() > 0 && d.asks.size() <= 10
+        && d.answers is list && d.answers.size() == d.asks.size()
+        && d.asks.join('').size() <= 2000
+        && d.answers.join('').size() <= 20000;
+    }
 
     match /startup/settings {
       allow get: if true;
@@ -88,13 +97,7 @@ service cloud.firestore {
     }
 
     match /startupApply/{id} {
-      allow create: if applyOpen()
-        && request.resource.data.keys().hasOnly(['name', 'no', 'field', 'firm', 'why'])
-        && filled(request.resource.data.name, 20)
-        && request.resource.data.no is string && request.resource.data.no.matches('[1-3][0-9]{4}')
-        && filled(request.resource.data.field, 20)
-        && filled(request.resource.data.firm, 40)
-        && filled(request.resource.data.why, 600);
+      allow create: if applyOpen() && applyOk(request.resource.data);
       allow read, delete: if isAdmin();
     }
   }
